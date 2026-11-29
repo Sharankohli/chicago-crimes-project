@@ -1,0 +1,8 @@
+# Large data files (re-created by load_data / clean_data)
+data/*.parquet
+data/crimes_raw*
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
