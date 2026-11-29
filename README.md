@@ -5,6 +5,8 @@ We analyse five years (2021–2025) of crimes reported to the Chicago Police Dep
 we clean the data, build indicators, mine frequent patterns, forecast crime over time,
 detect spatial hotspots, and gather the results in an interactive Dash dashboard.
 
+**Repository:** https://github.com/Sharankohli/chicago-crimes-project
+
 ## Team
 - Sharan Raj JANAKIRAMAN
 - SONG Haoyu
