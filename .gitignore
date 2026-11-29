@@ -1,6 +1,7 @@
-# Large data files (re-created by load_data / clean_data)
-data/*.parquet
+# Raw download (re-created by load_data, not needed by the team)
 data/crimes_raw*
+
+# The clean file data/crimes_clean.parquet IS committed (35 MB): everyone uses the same data
 
 # Jupyter / Python
 .ipynb_checkpoints/

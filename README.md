@@ -30,8 +30,15 @@ The dataset is **multidimensional**:
 pip install -r requirements.txt
 jupyter notebook JANAKIRAMAN_notebook.ipynb
 ```
-Run all cells. The first run downloads the data from the City of Chicago API
+Run all cells. The clean data is already in the repository (`data/crimes_clean.parquet`,
+1,186,831 crimes). Re-building it from scratch downloads the raw data from the City of Chicago API
 (about 6 minutes) and saves it in `data/`; later runs read the saved file.
+
+To use the clean data in your own notebook:
+```python
+import pandas as pd
+crimes = pd.read_parquet("data/crimes_clean.parquet")
+```
 The dashboard opens at http://127.0.0.1:8050.
 
 ## What the notebook does
@@ -54,7 +61,7 @@ _To be completed when all analyses are finished._
 ├── requirements.txt
 ├── JANAKIRAMAN_notebook.ipynb      final notebook
 ├── drafts/                          one draft notebook per member
-├── data/                            data files (large files are not committed)
+├── data/                            crimes_clean.parquet (clean data) + crimes_sample.csv
 ├── outputs/                         dashboard export and figures
 └── slides/                          presentation slides
 ```
