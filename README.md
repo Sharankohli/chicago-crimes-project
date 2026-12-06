@@ -7,7 +7,7 @@ detect spatial hotspots, and gather the results in an interactive Dash dashboard
 
 **Repository:** https://github.com/Sharankohli/chicago-crimes-project
 
-## Team
+## Team (A4 – DIA 1)
 - Sharan Raj JANAKIRAMAN
 - SONG Haoyu
 - ZHU Xinyu
