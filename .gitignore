@@ -5,3 +5,7 @@
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+
+# Dashboards written when the draft notebooks are run (the final one is outputs/JANAKIRAMAN_dashboard.html)
+outputs/Sharan_draft_dashboard.html
+outputs/Song_dashboard.html
