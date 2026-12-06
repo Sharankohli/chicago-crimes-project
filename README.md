@@ -26,11 +26,25 @@ The dataset is **multidimensional**:
 - **Analytical** – crime type, location type, arrest, domestic
 
 ## How to run
+
+**1. Get the project**
+```bash
+git clone https://github.com/Sharankohli/chicago-crimes-project.git
+cd chicago-crimes-project
+```
+If you already have an older copy, update it with:
+```bash
+git fetch origin
+git reset --hard origin/main      # replaces the local copy with the final version (save your own changes first)
+```
+
+**2. Install the libraries and open the notebook**
 ```bash
 pip install -r requirements.txt
 jupyter notebook JANAKIRAMAN_notebook.ipynb
 ```
-Open the notebook from the repository root and run **Kernel → Restart & Run All** (about 3 minutes with the saved
+
+**3. Run everything:** in Jupyter, click **Kernel → Restart & Run All** (about 3 minutes with the saved
 data; Apriori, Prophet and OPTICS are the slow parts). Tested with Python 3.12, pandas 2.3, plotly 6.2, Dash 4.5,
 Prophet 1.5, mlxtend 0.25 and scikit-learn 1.9.
 
