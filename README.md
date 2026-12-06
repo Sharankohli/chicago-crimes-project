@@ -30,12 +30,18 @@ The dataset is **multidimensional**:
 pip install -r requirements.txt
 jupyter notebook JANAKIRAMAN_notebook.ipynb
 ```
-Open the notebook from the repository root and run **Kernel → Restart & Run All** (about 10 minutes: Apriori,
-Prophet and OPTICS are the slow parts). The clean data is already in the repository (`data/crimes_clean.parquet`,
-1,186,831 crimes), with the raw snapshot it comes from (`data/crimes_raw.parquet`, downloaded on 29 November 2026)
-and the weather data (`data/weather_2021_2025.csv`). The City of Chicago updates its data every day, so we keep this fixed
-snapshot to make the results reproducible; if `data/crimes_raw.parquet` is deleted, the notebook downloads the current
-version from the API (about 6 minutes).
+Open the notebook from the repository root and run **Kernel → Restart & Run All** (about 3 minutes with the saved
+data; Apriori, Prophet and OPTICS are the slow parts). Tested with Python 3.12, pandas 2.3, plotly 6.2, Dash 4.5,
+Prophet 1.5, mlxtend 0.25 and scikit-learn 1.9.
+
+All the data the notebook needs is already in the repository:
+- `data/crimes_raw.parquet` – raw snapshot of the City of Chicago data, downloaded on 29 November 2026 (1,212,446 rows)
+- `data/crimes_clean.parquet` – the clean data (1,186,831 crimes) and `data/crimes_sample.csv` (20,000-row sample)
+- `data/weather_2021_2025.csv` – NOAA daily weather at O'Hare
+- `data/police_districts.geojson` – police district boundaries, used as the background of the hotspot maps
+
+The City of Chicago updates its data every day, so we keep this fixed snapshot to make the results reproducible;
+if `data/crimes_raw.parquet` is deleted, the notebook downloads the current version from the API (about 6 minutes).
 
 The last code cell (`main`) runs the whole pipeline, saves the static dashboard to `outputs/JANAKIRAMAN_dashboard.html`
 and starts the Dash dashboard at **http://127.0.0.1:8050**.
@@ -89,8 +95,8 @@ reflect where the police already work.
 ├── README.md
 ├── requirements.txt
 ├── JANAKIRAMAN_notebook.ipynb      final notebook
-├── drafts/                          one draft notebook per member
-├── data/                            raw snapshot, clean data, 20,000-row sample, weather
-├── outputs/                         dashboard export (HTML) and figures
+├── drafts/                          one draft notebook per member (work before the merge)
+├── data/                            raw snapshot, clean data, sample, weather, district boundaries
+├── outputs/                         dashboard export (HTML) and draft figures
 └── slides/                          presentation slides (PDF + PPTX)
 ```
