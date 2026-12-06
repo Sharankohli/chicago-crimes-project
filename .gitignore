@@ -1,7 +1,5 @@
-# Raw download (re-created by load_data, not needed by the team)
-data/crimes_raw*
-
-# The clean file data/crimes_clean.parquet IS committed (35 MB): everyone uses the same data
+# The raw snapshot data/crimes_raw.parquet (36 MB) and the clean file data/crimes_clean.parquet (35 MB)
+# ARE committed: the city updates the data every day, so everyone must use the same snapshot
 
 # Jupyter / Python
 .ipynb_checkpoints/

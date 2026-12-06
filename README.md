@@ -32,8 +32,10 @@ jupyter notebook JANAKIRAMAN_notebook.ipynb
 ```
 Open the notebook from the repository root and run **Kernel → Restart & Run All** (about 10 minutes: Apriori,
 Prophet and OPTICS are the slow parts). The clean data is already in the repository (`data/crimes_clean.parquet`,
-1,186,831 crimes) and the weather data in `data/weather_2021_2025.csv`. If `data/crimes_raw.parquet` is missing, the notebook
-downloads the raw data from the City of Chicago API (about 6 minutes) and saves it in `data/`; later runs read the saved file.
+1,186,831 crimes), with the raw snapshot it comes from (`data/crimes_raw.parquet`, downloaded on 29 November 2026)
+and the weather data (`data/weather_2021_2025.csv`). The City of Chicago updates its data every day, so we keep this fixed
+snapshot to make the results reproducible; if `data/crimes_raw.parquet` is deleted, the notebook downloads the current
+version from the API (about 6 minutes).
 
 The last code cell (`main`) runs the whole pipeline, saves the static dashboard to `outputs/JANAKIRAMAN_dashboard.html`
 and starts the Dash dashboard at **http://127.0.0.1:8050**.
@@ -87,7 +89,7 @@ reflect where the police already work.
 ├── requirements.txt
 ├── JANAKIRAMAN_notebook.ipynb      final notebook
 ├── drafts/                          one draft notebook per member
-├── data/                            crimes_clean.parquet (clean data) + crimes_sample.csv
+├── data/                            raw snapshot, clean data, 20,000-row sample, weather
 ├── outputs/                         dashboard export (HTML) and figures
 └── slides/                          presentation slides (PDF + PPTX)
 ```
