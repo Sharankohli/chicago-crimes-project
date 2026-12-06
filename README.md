@@ -62,7 +62,8 @@ crimes = pd.read_parquet("data/crimes_clean.parquet")
 - **Data:** 1,212,446 crimes downloaded, **1,186,831 kept** after cleaning (2.1% removed, mostly crimes without GPS position).
   Crime rose from 201,984 (2021) to a peak of 259,865 (2023), then fell to 234,324 (2025).
 - **Q1 – Grouping:** **theft** is the most common crime (22%). Only **13.3%** of crimes lead to an arrest: 97% for narcotics,
-  5.8% for theft. **District 8** records the most crimes; the busiest weekday–hour slot is Sunday 00:00–01:00.
+  5.8% for theft. **District 8** records the most crimes; crime is highest between 15:00 and 19:00 and on weekend nights
+  (the 00:00 and 12:00 peaks are partly default times for crimes whose real time is unknown).
 - **Q2 – Apriori:** **weapons violation → arrest** (62% confidence, lift 4.7) and **battery at a residence → domestic**
   (84% confidence, lift 4.3) are the strongest rules (2% support, lift ≥ 1.2, 200,000-crime sample).
 - **Q3 – Prophet:** every year peaks in **July–August** and is lowest in February. Tested on 2025, the model is off by
