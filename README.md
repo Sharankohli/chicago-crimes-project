@@ -30,30 +30,56 @@ The dataset is **multidimensional**:
 pip install -r requirements.txt
 jupyter notebook JANAKIRAMAN_notebook.ipynb
 ```
-Run all cells. The clean data is already in the repository (`data/crimes_clean.parquet`,
-1,186,831 crimes). Re-building it from scratch downloads the raw data from the City of Chicago API
-(about 6 minutes) and saves it in `data/`; later runs read the saved file.
+Open the notebook from the repository root and run **Kernel → Restart & Run All** (about 10 minutes: Apriori,
+Prophet and OPTICS are the slow parts). The clean data is already in the repository (`data/crimes_clean.parquet`,
+1,186,831 crimes) and the weather data in `data/weather_2021_2025.csv`. If `data/crimes_raw.parquet` is missing, the notebook
+downloads the raw data from the City of Chicago API (about 6 minutes) and saves it in `data/`; later runs read the saved file.
+
+The last code cell (`main`) runs the whole pipeline, saves the static dashboard to `outputs/JANAKIRAMAN_dashboard.html`
+and starts the Dash dashboard at **http://127.0.0.1:8050**.
 
 To use the clean data in your own notebook:
 ```python
 import pandas as pd
 crimes = pd.read_parquet("data/crimes_clean.parquet")
 ```
-The dashboard opens at http://127.0.0.1:8050.
 
 ## What the notebook does
 | Section | Content |
 |---|---|
 | 1–2 | Load, explore and clean the data (shape, types, missing values, ranges, cleaning decisions) |
 | 3 | Q1 – Grouping indicators (crimes and arrest rates by type, district and time) |
-| 4 | Q2 – Frequent pattern mining with Apriori (conditions linked to arrests) |
+| 4 | Q2 – Frequent pattern mining with Apriori (conditions linked to arrests and domestic cases) |
 | 5 | Q3 – Monthly crime forecast with Prophet |
 | 6 | Bonus – Weather vs. crime (NOAA) |
 | 7 | Q4 – Spatial clustering of hotspots with OPTICS and K-means |
-| 8–9 | Dashboard and `main` block |
+| 8–9 | Dashboard (one tab per section + an interactive "Explore by year" tab) and `main` block |
+| 10 | Conclusion |
 
 ## Main findings
-_To be completed when all analyses are finished._
+- **Data:** 1,212,446 crimes downloaded, **1,186,831 kept** after cleaning (2.1% removed, mostly crimes without GPS position).
+  Crime rose from 201,984 (2021) to a peak of 259,865 (2023), then fell to 234,324 (2025).
+- **Q1 – Grouping:** **theft** is the most common crime (22%). Only **13.3%** of crimes lead to an arrest: 97% for narcotics,
+  5.8% for theft. **District 8** records the most crimes; the busiest weekday–hour slot is Sunday 00:00–01:00.
+- **Q2 – Apriori:** **weapons violation → arrest** (62% confidence, lift 4.7) and **battery at a residence → domestic**
+  (84% confidence, lift 4.3) are the strongest rules (2% support, lift ≥ 1.2, 200,000-crime sample).
+- **Q3 – Prophet:** every year peaks in **July–August** and is lowest in February. Tested on 2025, the model is off by
+  **2.1%** (7.2% with the default trend); it forecasts about **214,500 crimes in 2026 (−8.5%)**.
+- **Bonus – Weather:** warmer days have more crime (**r = 0.55**, about 40% more crimes on hot days than on freezing days),
+  mostly assault and battery; rain lowers crime only slightly (−3%).
+- **Q4 – OPTICS / K-means:** **14 hotspots hold 42% of the 2025 narcotics crimes**, 10 of them on the **West Side**
+  (district 11 alone: 15.8%). K-means (k = 5) only splits the city into large zones.
+
+**Recommendation:** more patrols and prevention in summer and on hot days, social and drug-addiction programmes focused on
+the West Side hotspots, and staff planning with the 2026 forecast. Arrest-based indicators (narcotics, weapons) partly
+reflect where the police already work.
+
+## Deliverables
+| File | Content |
+|---|---|
+| `JANAKIRAMAN_notebook.ipynb` | Final notebook (all sections, executed) |
+| `outputs/JANAKIRAMAN_dashboard.html` | Static export of the dashboard (proof that it works; opens offline) |
+| `slides/JANAKIRAMAN_slides.pdf` | Presentation slides (`.pptx` version next to it) |
 
 ## Repository structure
 ```
@@ -62,6 +88,6 @@ _To be completed when all analyses are finished._
 ├── JANAKIRAMAN_notebook.ipynb      final notebook
 ├── drafts/                          one draft notebook per member
 ├── data/                            crimes_clean.parquet (clean data) + crimes_sample.csv
-├── outputs/                         dashboard export and figures
-└── slides/                          presentation slides
+├── outputs/                         dashboard export (HTML) and figures
+└── slides/                          presentation slides (PDF + PPTX)
 ```
