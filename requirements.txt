@@ -4,6 +4,7 @@ pyarrow
 plotly>=5.24
 dash>=2.11
 mlxtend
+prefixspan
 prophet
 scikit-learn
 jupyter

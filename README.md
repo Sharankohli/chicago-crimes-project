@@ -47,7 +47,7 @@ jupyter notebook JANAKIRAMAN_notebook.ipynb
 
 **3. Run everything:** in Jupyter, click **Kernel → Restart & Run All** (about 3 minutes with the saved
 data; Apriori, Prophet and OPTICS are the slow parts). Tested with Python 3.12, pandas 2.3, plotly 6.2, Dash 4.5,
-Prophet 1.5, mlxtend 0.25 and scikit-learn 1.9.
+Prophet 1.5, mlxtend 0.25, prefixspan 0.5 and scikit-learn 1.9.
 
 All the data the notebook needs is already in the repository:
 - `data/crimes_raw.parquet` – raw snapshot of the City of Chicago data, downloaded on 29 November 2026 (1,212,446 rows)
@@ -75,6 +75,7 @@ crimes = pd.read_parquet("data/crimes_clean.parquet")
 | 4 | Q2 – Frequent pattern mining with Apriori (conditions linked to arrests and domestic cases) |
 | 5 | Q3 – Monthly crime forecast with Prophet |
 | 6 | Bonus – Weather vs. crime (NOAA) |
+| 6b | Bonus 2 – Sequential patterns with PrefixSpan (which crimes follow each other in a police beat during a week) |
 | 7 | Q4 – Spatial clustering of hotspots with OPTICS and K-means |
 | 8–9 | Dashboard (one tab per section + an interactive "Explore by year" tab) and `main` block |
 | 10 | Conclusion |
@@ -91,6 +92,9 @@ crimes = pd.read_parquet("data/crimes_clean.parquet")
   **2.1%** (7.2% with the default trend); it forecasts about **214,500 crimes in 2026 (−8.5%)**.
 - **Bonus – Weather:** warmer days have more crime (**r = 0.55**, about 40% more crimes on hot days than on freezing days),
   mostly assault and battery; rain lowers crime only slightly (−3%).
+- **Bonus 2 – PrefixSpan:** in 14,222 sequences (one per police beat and week of 2025), **theft → battery** is the most
+  frequent (73.7%). Compared with a random order, **fraud → theft → battery** is 26% more frequent: fraud is reported early
+  in the week, battery peaks at the weekend.
 - **Q4 – OPTICS / K-means:** **14 hotspots hold 42% of the 2025 narcotics crimes**, 10 of them on the **West Side**
   (district 11 alone: 15.8%). K-means (k = 5) only splits the city into large zones.
 
