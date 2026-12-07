@@ -13,6 +13,7 @@ detect spatial hotspots, and gather the results in an interactive Dash dashboard
 - ZHU Xinyu
 - Eliott PALETHORPE
 - Dan Katel FOTSING TANKOU
+- Ismael CHARNI
 
 ## Datasets
 | Dataset | Source | Use |
